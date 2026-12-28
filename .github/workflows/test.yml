@@ -1,0 +1,28 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Render example cards
+        run: |
+          for t in bento-dark bento-light glass; do
+            SAMPLE_JSON=examples/sample.json THEME=$t OUTPUT_DIR=out/$t python3 src/cards.py
+          done
+
+  live:
+    # Runs the action itself against the repo owner's real profile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          output_dir: out
+      - run: ls -la out

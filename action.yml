@@ -1,0 +1,46 @@
+name: Profile Cards
+description: Self-hosted GitHub profile stat cards (activity, streak, languages) generated inside your own repo. No external service.
+author: White-GH05T
+branding:
+  icon: bar-chart-2
+  color: purple
+
+inputs:
+  username:
+    description: GitHub username to build cards for
+    required: false
+    default: ${{ github.repository_owner }}
+  token:
+    description: Token for the GitHub GraphQL API. The workflow's GITHUB_TOKEN works for public data.
+    required: false
+    default: ${{ github.token }}
+  cards:
+    description: Comma-separated cards to build (activity, streak, languages)
+    required: false
+    default: activity,streak,languages
+  theme:
+    description: bento-dark, bento-light or glass
+    required: false
+    default: bento-dark
+  output_dir:
+    description: Folder to write the SVG files into
+    required: false
+    default: profile-cards
+
+outputs:
+  output_dir:
+    description: Folder that holds the generated SVG files
+    value: ${{ inputs.output_dir }}
+
+runs:
+  using: composite
+  steps:
+    - name: Build profile cards
+      shell: bash
+      run: python3 "${{ github.action_path }}/src/cards.py"
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        GH_USERNAME: ${{ inputs.username }}
+        CARDS: ${{ inputs.cards }}
+        THEME: ${{ inputs.theme }}
+        OUTPUT_DIR: ${{ inputs.output_dir }}
