@@ -1,4 +1,4 @@
-# Profile Cards Action
+# Self-Hosted Profile Cards
 
 **Self-hosted GitHub profile stat cards.** Your activity, streak and top languages, generated as SVG files inside your own repo by a GitHub Action. No Vercel deployment, no third-party server, no rate limits, nothing that breaks when someone else's free service goes down.
 
